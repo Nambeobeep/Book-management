@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Shop Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <div>
+                    <h1>Book Shop Manager</h1>
+                    <p>Complete business management solution</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="userEmail" class="user-email"></span>
+                <button class="btn-secondary btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <button class="nav-item active" data-page="dashboard">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="products">
+            <i class="fas fa-book"></i>
+            <span>Books</span>
+        </button>
+        <button class="nav-item" data-page="sales">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Sales</span>
+        </button>
+        <button class="nav-item" data-page="customers">
+            <i class="fas fa-users"></i>
+            <span>Customers</span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="page-header">
+                <h2>Dashboard</h2>
+                <p>Welcome to your book shop management system</p>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Revenue</h3>
+                        <p class="metric-value" id="total-revenue">$0.00</p>
+                        <p class="metric-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="revenue-trend">+0% from last month</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon products">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Books</h3>
+                        <p class="metric-value" id="total-books">0</p>
+                        <p class="metric-detail" id="low-stock-count">0 low stock items</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Customers</h3>
+                        <p class="metric-value" id="total-customers">0</p>
+                        <p class="metric-detail">Active customers</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon orders">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Orders</h3>
+                        <p class="metric-value" id="total-orders">0</p>
+                        <p class="metric-detail" id="pending-orders">0 pending orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Panels -->
+            <div class="dashboard-panels">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Orders</h3>
+                        <p>Latest customer orders</p>
+                    </div>
+                    <div class="panel-content">
+                        <div id="recent-orders-list">
+                            <!-- Orders will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>
+                            <i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i>
+                            Low Stock Alert
+                        </h3>
+                        <p>Books that need restocking</p>
+                    </div>
+                    <div class="panel-content">
+                        <div id="low-stock-list">
+                            <!-- Low stock items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products (Books) Page -->
+        <div id="products-page" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Books</h2>
+                    <p>Manage your book inventory</p>
+                </div>
+                <button class="btn-primary" onclick="openAddBookModal()">
+                    <i class="fas fa-plus"></i>
+                    Add Book
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>Book Inventory</h3>
+                        <p>View and manage all books</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="book-search" placeholder="Search books..." oninput="filterBooks()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Book Title</th>
+                                    <th>Author</th>
+                                    <th>Genre</th>
+                                    <th>ISBN</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body">
+                                <!-- Books will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Page -->
+        <div id="sales-page" class="page">
+            <div class="page-header">
+                <h2>Sales & Orders</h2>
+                <p>Track and manage customer orders</p>
+            </div>
+
+            <div class="sales-metrics">
+                <div class="metric-card">
+                    <h3>Total Revenue</h3>
+                    <p class="metric-value" id="sales-total-revenue">$0.00</p>
+                    <p class="metric-detail">From completed orders</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Pending Revenue</h3>
+                    <p class="metric-value" id="sales-pending-revenue">$0.00</p>
+                    <p class="metric-detail">From pending orders</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Orders</h3>
+                    <p class="metric-value" id="sales-total-orders">0</p>
+                    <p class="metric-detail">All time</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>Orders</h3>
+                        <p>View and manage all orders</p>
+                    </div>
+                    <select id="order-filter" class="filter-select" onchange="filterOrders()">
+                        <option value="all">All Orders</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <div class="card-content">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Page -->
+        <div id="customers-page" class="page">
+            <div class="page-header">
+                <div>
+                    <h2>Customers</h2>
+                    <p>Manage your customer database</p>
+                </div>
+                <button class="btn-primary" onclick="openAddCustomerModal()">
+                    <i class="fas fa-plus"></i>
+                    Add Customer
+                </button>
+            </div>
+
+            <div class="customer-metrics">
+                <div class="metric-card">
+                    <h3>Total Customers</h3>
+                    <p class="metric-value" id="customers-total">0</p>
+                    <p class="metric-detail">Active customers</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Customer Value</h3>
+                    <p class="metric-value" id="customers-value">$0.00</p>
+                    <p class="metric-detail">Total revenue from customers</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Average Order Value</h3>
+                    <p class="metric-value" id="customers-avg-order">$0.00</p>
+                    <p class="metric-detail">Per order</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3>Customer Database</h3>
+                        <p>View and manage all customers</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="customer-search" placeholder="Search customers..." oninput="filterCustomers()">
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Customers will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div id="add-book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Book</h3>
+                <p>Add a new book to your inventory</p>
+                <button class="modal-close" onclick="closeAddBookModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="book-title">Book Title</label>
+                    <input type="text" id="book-title" placeholder="Enter book title">
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" placeholder="Enter author name">
+                </div>
+                <div class="form-group">
+                    <label for="book-genre">Genre</label>
+                    <select id="book-genre">
+                        <option value="">Select genre</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Biography">Biography</option>
+                        <option value="History">History</option>
+                        <option value="Self-Help">Self-Help</option>
+                        <option value="Children">Children</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="book-isbn">ISBN</label>
+                    <input type="text" id="book-isbn" placeholder="Enter ISBN">
+                </div>
+                <div class="form-group">
+                    <label for="book-price">Price</label>
+                    <input type="number" id="book-price" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="book-stock">Stock</label>
+                    <input type="number" id="book-stock" placeholder="0" min="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeAddBookModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveBook()">Add Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div id="edit-book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Book</h3>
+                <p>Update book information</p>
+                <button class="modal-close" onclick="closeEditBookModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-book-id">
+                <div class="form-group">
+                    <label for="edit-book-title">Book Title</label>
+                    <input type="text" id="edit-book-title" placeholder="Enter book title">
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-author">Author</label>
+                    <input type="text" id="edit-book-author" placeholder="Enter author name">
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-genre">Genre</label>
+                    <select id="edit-book-genre">
+                        <option value="">Select genre</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Biography">Biography</option>
+                        <option value="History">History</option>
+                        <option value="Self-Help">Self-Help</option>
+                        <option value="Children">Children</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-isbn">ISBN</label>
+                    <input type="text" id="edit-book-isbn" placeholder="Enter ISBN">
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-price">Price</label>
+                    <input type="number" id="edit-book-price" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="edit-book-stock">Stock</label>
+                    <input type="number" id="edit-book-stock" placeholder="0" min="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeEditBookModal()">Cancel</button>
+                <button class="btn-primary" onclick="updateBook()">Update Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="add-customer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Customer</h3>
+                <p>Add a new customer to your database</p>
+                <button class="modal-close" onclick="closeAddCustomerModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="customer-name">Name</label>
+                    <input type="text" id="customer-name" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email</label>
+                    <input type="email" id="customer-email" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Phone</label>
+                    <input type="tel" id="customer-phone" placeholder="Enter phone number">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeAddCustomerModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveCustomer()">Add Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div id="edit-customer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Customer</h3>
+                <p>Update customer information</p>
+                <button class="modal-close" onclick="closeEditCustomerModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-customer-id">
+                <div class="form-group">
+                    <label for="edit-customer-name">Name</label>
+                    <input type="text" id="edit-customer-name" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label for="edit-customer-email">Email</label>
+                    <input type="email" id="edit-customer-email" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                    <label for="edit-customer-phone">Phone</label>
+                    <input type="tel" id="edit-customer-phone" placeholder="Enter phone number">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeEditCustomerModal()">Cancel</button>
+                <button class="btn-primary" onclick="updateCustomer()">Update Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script type="module" src="index.js"></script>
+</body>
+</html>

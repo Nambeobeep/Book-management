@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h2>Đăng nhập</h2>
+  
+  <div id="loginForm">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <button onclick="showRegister()">Đăng ký</button>
+  </div>
+
+  <div id="registerForm" style="display: none;">
+    <input type="email" id="registerEmail" placeholder="Email">
+    <input type="password" id="registerPassword" placeholder="Mật khẩu (tối thiểu 6 ký tự)">
+    <button onclick="register()">Đăng ký</button>
+    <button onclick="showLogin()">Đăng nhập</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script type="module" src="./auth.js"></script>
+</body>
+</html>
